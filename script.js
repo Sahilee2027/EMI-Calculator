@@ -1,7 +1,7 @@
 
 function calculateEMI() {
 
-    // Get input values
+    
     let amount = Number(document.getElementById("amount").value);
     let rate = Number(document.getElementById("rate").value);
     let tenure = Number(document.getElementById("tenure").value);
@@ -12,7 +12,7 @@ function calculateEMI() {
     error.innerText = "";
     result.style.display = "none";
 
-    // Validate inputs
+    
     if (
         amount <= 0 ||
         document.getElementById("amount").value === "" ||
@@ -25,13 +25,13 @@ function calculateEMI() {
         return;
     }
 
-    // Monthly interest rate
+    
     let monthlyRate = rate / (12 * 100);
 
     // Convert years into months
     let months = tenure * 12;
 
-    // Calculate EMI
+    
     let emi;
 
     if (monthlyRate === 0) {
@@ -45,11 +45,11 @@ function calculateEMI() {
         );
     }
 
-    // Calculate total payment and interest
+    
     let totalPayment = emi * months;
     let totalInterest = totalPayment - amount;
 
-    // Display results
+    
     document.getElementById("emi").innerText =
         "₹" + emi.toLocaleString("en-IN", {
             maximumFractionDigits: 2
